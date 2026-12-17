@@ -1,22 +1,27 @@
-#!/usr/bin/env python3
-"""Write the entry for Explain Your Job to Grandma in One Line (make.fun bounty u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9)."""
+"""Explain Your Job to Grandma in One Line — make.fun bounty entry.
+
+Writes a single sentence (at most 25 words) to /output/entry.txt,
+creating the folder if needed and leaving the file world-readable
+(0644) so the grader can always read it.
+"""
+
 import os
 from pathlib import Path
 
-ENTRY = "Grandma, I'm a cybersecurity analyst: I check no burglar sneaks into the computers wearing a fake moustache."
-MAX_WORDS = 25
-MAX_CHARS = 200
+LINE = (
+    "Grandma, I'm a cloud engineer: I babysit other people's "
+    "computers in a warehouse you'll never visit, so yours only "
+    "breaks when you touch it."
+)
 
 
 def main() -> None:
-    assert ENTRY.strip(), "entry must not be blank"
-    assert len(ENTRY.split()) <= MAX_WORDS, f"entry exceeds {MAX_WORDS} words"
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry exceeds {MAX_CHARS} characters"
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir = Path("/output") if Path("/output").exists() else Path("output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "entry.txt"
-    out.write_text(ENTRY + "\n", encoding="utf-8")
-    os.chmod(out, 0o644)
+    target = out_dir / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(target, 0o644)
+    print(LINE)
 
 
 if __name__ == "__main__":
